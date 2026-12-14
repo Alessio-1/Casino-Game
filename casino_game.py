@@ -1,17 +1,16 @@
 
 import random
 
-# ---------- GAME SETTINGS ----------
+
 STARTING_MONEY = 1000
 TOTAL_DAYS = 5
 
-# Money needed and turns allowed for each day (Day 1 is the first number)
+
 QUOTAS = [1500, 2500, 4000, 6500, 10000]
 TURNS = [12, 12, 12, 12, 15]
 FLOORS = ["Ground Floor", "The Mezzanine", "High Roller Lounge", "The Penthouse", "The Vault"]
 
-
-# ---------- HELPER FUNCTIONS ----------
+=
 def show_intro():
     print("=" * 50)
     print("        HIGH-STAKES CASINO SURVIVAL")
@@ -35,7 +34,7 @@ def show_status(day, balance, quota, turns_left):
 
 
 def get_bet(max_bet):
-    # Keeps asking until the player types a valid bet
+
     while True:
         text = input(f"How much do you want to bet? (1-{max_bet}): ")
         if text.isdigit() and int(text) >= 1 and int(text) <= max_bet:
@@ -43,19 +42,19 @@ def get_bet(max_bet):
         print(f"Please type a whole number from 1 to {max_bet}.")
 
 
-# ---------- BLACKJACK ----------
+
 def play_blackjack(balance):
     print("\n--- BLACKJACK ---")
     print("Get closer to 21 than the dealer without going over.")
     print("Aces always count as 11 in this version.")
 
-    # Card values (the four 10s are 10, J, Q and K)
+   
     cards = [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11]
 
     bet = get_bet(balance)
     balance = balance - bet
 
-    # Deal two cards each
+
     player = random.choice(cards) + random.choice(cards)
     dealer_first = random.choice(cards)
     dealer = dealer_first + random.choice(cards)
@@ -78,12 +77,12 @@ def play_blackjack(balance):
         print("Bust! You went over 21.")
         return balance
 
-    # Dealer's turn: keeps drawing until they have 17 or more
+   
     while dealer < 17:
         dealer = dealer + random.choice(cards)
     print(f"Dealer has: {dealer}")
 
-    # Work out who won
+    
     won = 0
     if dealer > 21:
         print("The dealer went bust. You win!")
@@ -101,7 +100,7 @@ def play_blackjack(balance):
     return balance
 
 
-# ---------- ROULETTE ----------
+
 def play_roulette(balance):
     print("\n--- ROULETTE ---")
     print("1) Red (pays 2x)")
@@ -112,7 +111,7 @@ def play_roulette(balance):
     while choice != "1" and choice != "2" and choice != "3":
         choice = input("Your bet type (1-3): ")
 
-    # If they picked a number, ask which one
+ 
     pick = -1
     if choice == "3":
         while pick < 0 or pick > 36:
@@ -123,7 +122,7 @@ def play_roulette(balance):
     bet = get_bet(balance)
     balance = balance - bet
 
-    # Spin the wheel
+
     red_numbers = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
     number = random.randint(0, 36)
     if number == 0:
@@ -134,7 +133,7 @@ def play_roulette(balance):
         color = "black"
     print(f"The ball lands on {number} ({color}).")
 
-    # Work out the winnings
+   
     won = 0
     if choice == "1" and color == "red":
         won = bet * 2
@@ -152,21 +151,20 @@ def play_roulette(balance):
     return balance
 
 
-# ---------- SLOTS ----------
+
 def play_slots(balance):
     print("\n--- SLOTS ---")
     print("3 matching symbols pays 10x your bet.")
     print("2 matching symbols gives your bet back.")
     symbols = ["CHERRY", "LEMON", "BELL", "DIAMOND", "SEVEN"]
 
-    # Ask how many spins in a row
+    
     spins = 0
     while spins < 1 or spins > 5:
         text = input("How many spins in a row? (1-5): ")
         if text.isdigit():
             spins = int(text)
 
-    # Can't spin more times than you have dollars
     if spins > balance:
         spins = balance
         print(f"You can only afford {spins} spin(s).")
@@ -198,7 +196,6 @@ def play_slots(balance):
     return balance
 
 
-# ---------- PLINKO ----------
 def play_plinko(balance):
     print("\n--- PLINKO ---")
     print("A ball falls down the board and lands in a slot.")
@@ -210,7 +207,7 @@ def play_plinko(balance):
     while risk != "1" and risk != "2" and risk != "3":
         risk = input("Risk level (1-3): ")
 
-    # Each risk level has its own list of multipliers (centre = most likely)
+    
     if risk == "1":
         slots = [5, 2, 1.2, 0.9, 0.6, 0.9, 1.2, 2, 5]
     elif risk == "2":
@@ -222,7 +219,6 @@ def play_plinko(balance):
     bet = get_bet(balance)
     balance = balance - bet
 
-    # The ball bounces left or right 8 times
     position = 0
     for row in range(8):
         if random.randint(0, 1) == 1:
@@ -252,13 +248,13 @@ def play_minesweeper(balance):
     print("Every safe tile raises your multiplier. Cash out any time,")
     print("but if you hit a mine you lose your bet.")
 
-    # Multiplier for each number of safe tiles found (0 to 7)
+ 
     multipliers = [1, 1.2, 1.5, 2, 3, 5, 8, 15]
 
     bet = get_bet(balance)
     balance = balance - bet
 
-    # Hide 2 mines in random spots
+   
     tiles = ["safe", "safe", "safe", "safe", "safe", "safe", "safe", "safe", "safe"]
     mines_placed = 0
     while mines_placed < 2:
@@ -289,7 +285,7 @@ def play_minesweeper(balance):
         elif text.isdigit() and int(text) >= 1 and int(text) <= 9 and shown[int(text) - 1] != "S":
             spot = int(text) - 1
             if tiles[spot] == "mine":
-                # Show where all the mines were
+            
                 for i in range(9):
                     if tiles[i] == "mine":
                         shown[i] = "X"
@@ -311,14 +307,14 @@ def play_minesweeper(balance):
     return balance
 
 
-# ---------- MAIN PROGRAM ----------
+
 def main():
     show_intro()
     balance = STARTING_MONEY
     day = 1
     alive = True
 
-    # One pass of this loop = one day
+   
     while day <= TOTAL_DAYS and alive == True:
         quota = QUOTAS[day - 1]
         turns_left = TURNS[day - 1]
@@ -334,7 +330,7 @@ def main():
         elif day == 5:
             print("No new games. Reach the final quota to escape!")
 
-        # Keep playing until turns run out, money runs out, or the player ends the day
+       
         while turns_left > 0 and balance > 0 and ended_early == False:
             show_status(day, balance, quota, turns_left)
             print("1) Blackjack")
@@ -373,7 +369,7 @@ def main():
             else:
                 print("That isn't a choice on the menu.")
 
-        # What happened at the end of the day?
+       
         if balance >= quota:
             if day == TOTAL_DAYS:
                 print("\n" + "=" * 50)
@@ -395,7 +391,7 @@ def main():
             print(f"You made it as far as Day {day}.")
             alive = False
 
-    # TODO: add High-Low, play again, and polish
+   
 
 
 main()
